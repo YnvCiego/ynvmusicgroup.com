@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YNV CIEGO | YNV Music Group</title>
+<meta name="claude:search" content="Artist website for YNV CIEGO on YNV Music Group: music videos, streaming links, live show and booking info, and ways to support. Black stage-style layout with big condensed headlines, a gold accent, and a light support band. Similar to a musician's official site or link-in-bio page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="YNV CIEGO, Chicago hip-hop artist on YNV Music Group. Music videos, streaming links, live shows and bookings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap">
+<style>
+/* Layout: one black stage column; a white "card back" band for support, echoing the business card */
+:root{
+  --ink:#0b0b0b; --stage:#121212; --line:#2a2a2a; --paper:#f2f0eb; --paper-ink:#0b0b0b;
+  --fg:#f4f4f2; --muted:#a3a3a0; --gold:#e8b33a; --gold-ink:#0b0b0b;
+  --display:"Bebas Neue","Oswald","Arial Narrow",Impact,sans-serif;
+  --body:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Space Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;background:var(--ink);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;line-height:.92;letter-spacing:.01em;text-wrap:balance}
+h2{font-size:clamp(40px,7vw,64px)}
+p{margin:0;max-width:60ch}
+
+/* Top bar */
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:14px;flex-wrap:wrap}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top nav a{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--fg)}
+
+/* Hero */
+.hero .wrap{padding-block:56px 48px;display:grid;gap:28px}
+.hero h1{font-size:clamp(84px,19vw,220px)}
+.rule{width:56px;height:4px;background:var(--gold)}
+.tag{font-family:var(--display);font-size:clamp(26px,4.4vw,40px);letter-spacing:.06em;text-transform:uppercase}
+.hero p{color:var(--muted);font-size:18px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 20px;border:1px solid var(--fg);font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:transparent;color:var(--fg);cursor:pointer}
+.btn:hover{background:var(--fg);color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.btn.gold:hover{background:var(--fg);border-color:var(--fg)}
+
+section{border-top:1px solid var(--line)}
+section > .wrap{padding-block:56px;display:grid;gap:28px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+
+/* Videos */
+.latest{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:end;text-decoration:none}
+.thumb{position:relative;aspect-ratio:16/9;max-width:100%;background:var(--stage);border:1px solid var(--line);overflow:hidden;display:flex;align-items:flex-end}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .fallback{font-family:var(--display);font-size:clamp(28px,5vw,48px);line-height:.95;text-transform:uppercase;padding:18px;color:var(--fg)}
+.thumb .play{position:absolute;right:14px;bottom:14px;width:48px;height:48px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.latest h3{font-size:clamp(44px,7vw,72px);text-transform:uppercase}
+.latest .meta{display:grid;gap:12px;min-width:0}
+.latest:hover h3{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+.card{display:grid;gap:10px;text-decoration:none;min-width:0}
+.card h3{font-size:30px;text-transform:uppercase}
+.card:hover h3{color:var(--gold)}
+.card .fallback{font-size:28px}
+
+/* Listen */
+.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.platforms a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;padding:0 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;font-family:var(--display);font-size:28px;letter-spacing:.03em;text-transform:uppercase}
+.platforms a:hover{background:var(--fg);color:var(--ink)}
+.platforms span{font-family:var(--mono);font-size:12px;letter-spacing:.1em}
+
+/* Live */
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.live h3{font-size:clamp(40px,6vw,60px);text-transform:uppercase}
+.contact{display:grid;gap:12px;align-content:start;padding:24px;border:1px solid var(--line)}
+.copyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.mono-big{font-family:var(--mono);font-size:17px;font-weight:700;overflow-wrap:anywhere;user-select:all}
+
+/* Support band, like the back of the card */
+.support{background:var(--paper);color:var(--paper-ink);border-top:0}
+.support .label{color:#5a5853}
+.support .btn{border-color:var(--paper-ink);color:var(--paper-ink)}
+.support .btn:hover{background:var(--paper-ink);color:var(--paper)}
+.support .btn.gold{background:var(--paper-ink);color:var(--paper)}
+.support .btn.gold:hover{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.way{display:grid;gap:12px;align-content:start;padding-top:16px;border-top:3px solid var(--paper-ink)}
+.way h3{font-size:40px;text-transform:uppercase}
+.way p{color:#3d3b37}
+.cash{font-family:var(--display);font-size:56px;line-height:1;user-select:all}
+
+footer .wrap{padding-block:32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{min-height:1.2em;font-family:var(--mono);font-size:12px}
+
+@media (max-width:760px){
+  .latest,.live{grid-template-columns:1fr}
+  .hero .wrap{padding-block:40px 36px}
+  section > .wrap{padding-block:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <span class="label">YNV Music Group · Chicago</span>
+    <nav aria-label="Sections">
+      <a href="#watch">Watch</a>
+      <a href="#listen">Listen</a>
+      <a href="#live">Live</a>
+      <a href="#support">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>YNV CIEGO</h1>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="tag">Every Fan Is An Artist</div>
+      <p>Chicago hip-hop. Documentary-style stories from the block: choices, consequences, and the people who live with both. Music that stays with you.</p>
+      <div class="actions">
+        <a class="btn gold" href="#watch">Watch the videos</a>
+        <a class="btn" href="https://forms.gle/C7WjoKtn3zVN7vYx6" target="_blank" rel="noopener">Join YNV</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="watch">
+    <div class="wrap">
+      <div class="head">
+        <h2>Watch</h2>
+        <a class="label" href="https://www.youtube.com/channel/UCi3s4wyDotw-O9YC-MJdw2g" target="_blank" rel="noopener">Full channel on YouTube ↗</a>
+      </div>
+      <a class="latest" id="latest" href="https://youtu.be/JGQLV48dHZs" target="_blank" rel="noopener">
+        <div class="thumb" id="latest-thumb"><span class="fallback">Eventually</span></div>
+        <div class="meta">
+          <span class="label">Latest</span>
+          <h3 id="latest-title">Eventually</h3>
+          <span class="label" id="latest-kind">Official Music Video</span>
+        </div>
+      </a>
+      <div class="grid" id="more" aria-label="More videos"></div>
+    </div>
+  </section>
+
+  <section id="listen">
+    <div class="wrap">
+      <h2>Listen</h2>
+      <div class="platforms">
+        <a href="https://open.spotify.com/artist/1KlPphEntTUSBf7J7rczpn" target="_blank" rel="noopener">Spotify <span>↗</span></a>
+        <a href="https://music.apple.com/us/album/boy-this-bout-my-single/1673639120" target="_blank" rel="noopener">Apple Music <span>↗</span></a>
+        <a href="https://ynvciego.bandcamp.com/album/no-supervision" target="_blank" rel="noopener">Bandcamp <span>↗</span></a>
+        <a href="https://audiomack.com/ynv-ciego" target="_blank" rel="noopener">Audiomack <span>↗</span></a>
+        <a href="https://www.youtube.com/channel/UCi3s4wyDotw-O9YC-MJdw2g" target="_blank" rel="noopener">YouTube <span>↗</span></a>
+        <a href="https://www.instagram.com/ynvciegomusic" target="_blank" rel="noopener">Instagram <span>↗</span></a>
+        <a href="https://www.tiktok.com/@ynvciegomusic" target="_blank" rel="noopener">TikTok <span>↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="live">
+    <div class="wrap live">
+      <div style="display:grid;gap:18px;align-content:start">
+        <h2>Live</h2>
+        <h3>Every Fan Is An Artist</h3>
+        <p>A free, all-ages show built around the neighborhood. YNV CIEGO opens with original songs, hands the mic to the crowd to share their own stories, then closes the night with them. Portable sound and a three-camera livestream setup mean it works in a park, a plaza or on a corner.</p>
+        <p class="label">Upcoming dates: [ADD DATES]</p>
+      </div>
+      <div class="contact">
+        <span class="label">Bookings and press</span>
+        <div class="copyrow">
+          <span class="mono-big" id="email">booking@ynvmusicgroup.com</span>
+          <button class="btn" type="button" data-copy="booking@ynvmusicgroup.com" id="copy-email">Copy</button>
+        </div>
+        <p style="color:var(--muted)">Festivals, community stages, youth and arts programs.</p>
+        <span class="toast" role="status" aria-live="polite" id="toast-email"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="support" class="support">
+    <div class="wrap">
+      <span class="label">Support the movement</span>
+      <div class="ways">
+        <div class="way">
+          <h3>Tip on Cash App</h3>
+          <div class="cash" id="cash">$ynvciego</div>
+          <div class="copyrow">
+            <a class="btn gold" href="https://cash.app/$ynvciego" target="_blank" rel="noopener">Open Cash App</a>
+            <button class="btn" type="button" data-copy="$ynvciego" id="copy-cash">Copy</button>
+          </div>
+          <span class="toast" role="status" aria-live="polite" id="toast-cash"></span>
+        </div>
+        <div class="way">
+          <h3>Buy on Bandcamp</h3>
+          <p>Pick up No Supervision for $1 or more. Most of what you pay goes straight to the artist.</p>
+          <div class="copyrow"><a class="btn" href="https://ynvciego.bandcamp.com/album/no-supervision" target="_blank" rel="noopener">Bandcamp ↗</a></div>
+        </div>
+        <div class="way">
+          <h3>Join YNV</h3>
+          <p>Sign up for new releases, free streams and show dates.</p>
+          <div class="copyrow"><a class="btn" href="https://forms.gle/C7WjoKtn3zVN7vYx6" target="_blank" rel="noopener">Sign up ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="label">© <span id="yr">2026</span> YNV Music Group</span>
+    <span class="label">@ynvciegomusic</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var thumb=function(v){
+    return '<img src="https://i.ytimg.com/vi/'+encodeURIComponent(v.id)+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">'+
+      '<span class="fallback">'+esc(v.title)+'</span>'+
+      '<span class="play" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0b0b0b"><path d="M7 4l13 8-13 8z"/></svg></span>';
+  };
+  function render(list){
+    if(!list||!list.length) return;
+    var first=list[0], el=document.getElementById("latest");
+    el.href="https://youtu.be/"+first.id;
+    document.getElementById("latest-thumb").innerHTML=thumb(first);
+    document.getElementById("latest-title").textContent=first.title;
+    document.getElementById("latest-kind").textContent=first.kind||"Video";
+    document.getElementById("more").innerHTML=list.slice(1).map(function(v){
+      return '<a class="card" href="https://youtu.be/'+encodeURIComponent(v.id)+'" target="_blank" rel="noopener">'+
+        '<div class="thumb">'+thumb(v)+'</div><h3>'+esc(v.title)+'</h3><span class="label">'+esc(v.kind||"Video")+'</span></a>';
+    }).join("");
+  }
+  fetch("data/videos.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(render).catch(function(){});
+
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var text=btn.getAttribute("data-copy");
+      var toast=document.getElementById(btn.id==="copy-cash"?"toast-cash":"toast-email");
+      var target=document.getElementById(btn.id==="copy-cash"?"cash":"email");
+      var done=function(){toast.textContent="Copied "+text};
+      var fallback=function(){var r=document.createRange();r.selectNodeContents(target);var s=getSelection();s.removeAllRanges();s.addRange(r);toast.textContent="Selected. Copy it from your keyboard menu."};
+      try{navigator.clipboard.writeText(text).then(done,fallback)}catch(e){fallback()}
+    });
+  });
+  document.getElementById("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
