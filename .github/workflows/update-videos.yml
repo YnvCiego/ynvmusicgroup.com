@@ -1,0 +1,34 @@
+name: Check YouTube for new videos
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day around 7:17 AM Chicago time
+  workflow_dispatch:         # lets you run it anytime from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Check the channel feed
+        run: node scripts/update-videos.mjs
+
+      - name: Save changes (this republishes the site)
+        run: |
+          if git diff --quiet; then
+            echo "Nothing new."
+          else
+            git config user.name "ynv-site-bot"
+            git config user.email "ynv-site-bot@users.noreply.github.com"
+            git add data/videos.json
+            git commit -m "Add new YouTube videos"
+            git push
+          fi
